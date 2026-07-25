@@ -2,7 +2,7 @@ import java.util.Scanner;
 import java.util.regex.Pattern;
 import java.util.regex.Matcher;
 
-public class InputValidation {
+public final class InputValidation {
     private static final Scanner sc = new Scanner(System.in);
 
     public static int getInputInteger(String prompt, String errorMessage, String regex) {

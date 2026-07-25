@@ -1,9 +1,9 @@
-import java.util.HashSet;
+import java.util.ArrayList;
 
 public class Main {
     public static void main(String[] args) {
         boolean running = true;
-        HashSet<Book> books = new HashSet<>();
+        ArrayList<Book> books = new ArrayList<>();
 
         while (running) {
             UserInterface.menu();
