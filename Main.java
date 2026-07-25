@@ -1,0 +1,33 @@
+import java.util.HashSet;
+
+public class Main {
+    public static void main(String[] args) {
+        boolean running = true;
+        HashSet<Book> books = new HashSet<>();
+
+        while (running) {
+            UserInterface.menu();
+            int choice = InputValidation.getInputInteger("Enter Choice: ", "Invalid Input! Please Try Again.", "^[1-4]$");
+
+            switch (choice) {
+                case 1:
+                    Book newBook = BookFunctions.addBook();
+                    books.add(newBook);
+                    System.out.println("Book added successfully!");
+                    break;
+                case 2:
+                    BookFunctions.displayAllBooks(books);
+                    break;
+                case 3:
+                    BookFunctions.searchBook(books);
+                    break;
+                case 4:
+                    running = false;
+                    System.out.println("Exiting the program. Goodbye!");
+                    break;
+                default:
+                    System.out.println("Invalid Input! Please try again.");
+            }
+        }
+    }
+}
