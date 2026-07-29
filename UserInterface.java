@@ -20,24 +20,37 @@ public final class UserInterface {
     public static void displayBooksTable(ArrayList<Book> books) {
         int[] longestLengths = getLengthLineElements(books);
 
-        System.out.println("\n" + "=".repeat(longestLengths[0] + longestLengths[1] + longestLengths[2] + 22));
-        System.out.printf("|   %-" + (longestLengths[0]) + "s   |", "TITLE");
-        System.out.printf("|   %-" + (longestLengths[1]) + "s   |", "AUTHOR");
-        System.out.printf("|   %-" + (longestLengths[2]) + "s   |\n", "YEAR");
+        System.out.println("=".repeat(longestLengths[0] + longestLengths[1] + longestLengths[2] + 9));
+
+        System.out.printf("TITLE" + " ".repeat(longestLengths[0] - 2));
+        System.out.printf("AUTHOR" + " ".repeat(longestLengths[1] - 3));
+        System.out.printf("YEAR" + " ".repeat(longestLengths[2] - 1) + "\n");
 
         for (Book book : books) {
-            System.out.printf("|   %-" + (longestLengths[0]) + "s   |", book.getTitle());
-            System.out.printf("|   %-" + (longestLengths[1]) + "s   |", book.getAuthor());
-            System.out.printf("|   %-" + (longestLengths[2]) + "d   |\n", book.getPublicationYear());
+            String title = book.getTitle();
+            String author = book.getAuthor();
+            int publicationYear = book.getPublicationYear();
+
+
+            System.out.printf(title + " ".repeat(longestLengths[0] - title.length() + 3));
+            System.out.printf(author + " ".repeat(longestLengths[1] - author.length() + 3));
+            System.out.printf(publicationYear + " ".repeat(longestLengths[2] - String.valueOf(publicationYear).length() + 3) + "\n");
         }
 
-        System.out.println("=".repeat(longestLengths[0] + longestLengths[1] + longestLengths[2] + 22) + "\n");
+        System.out.println("=".repeat(longestLengths[0] + longestLengths[1] + longestLengths[2] + 9) + "\n");
     }
 
     public static void displayBookDetails(Book book) {
+        UserInterface.printTitle("BOOK DETAILS");
+
         System.out.printf("Title: %s\n", book.getTitle());
         System.out.printf("Author: %s\n", book.getAuthor());
         System.out.printf("Publication Year: %d\n", book.getPublicationYear());
+    }
+
+    // Helper method to display message if the list of books is empty
+    public static void displayEmptyMessage() {
+        System.out.println("Error! No Books Found! Add Books First.");
     }
 
     // Helper method to get the length of the longest title, longest author, and longest publication year

@@ -7,7 +7,7 @@ public class Main {
 
         while (running) {
             UserInterface.menu();
-            int choice = InputValidation.getInputInteger("Enter Choice: ", "Invalid Input! Please Try Again.", "^[1-4]$");
+            int choice = InputValidation.inputInteger("Enter Choice: ", "Invalid Input! Please Try Again.", "^[1-4]$");
 
             switch (choice) {
                 case 1:
@@ -29,5 +29,7 @@ public class Main {
                     System.out.println("Invalid Input! Please try again.");
             }
         }
+
+        InputValidation.closeScanner();
     }
 }
