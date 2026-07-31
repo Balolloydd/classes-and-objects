@@ -31,7 +31,7 @@ public final class InputValidation {
 
         while (!isValidInput) {
             System.out.print(prompt);
-            input = sc.nextLine();
+            input = sc.nextLine().trim();
             
             if (input.matches("^[a-zA-Z0-9].*$")) {
                 isValidInput = true;
@@ -48,7 +48,7 @@ public final class InputValidation {
 
         while (!isValidInput) {
             System.out.print(prompt);
-            input = sc.nextLine();
+            input = sc.nextLine().trim();
             
             if (input.matches("^[a-zA-Z0-9]([\\-\\s\\.\\']*[a-zA-Z0-9]*)*$")) {
                 isValidInput = true;
@@ -68,7 +68,7 @@ public final class InputValidation {
             System.out.print(prompt);
             input = sc.nextLine();
             
-            if (input.matches("^[0-9]{4}$") && Integer.parseInt(input) <= currentYear) {
+            if (input.matches("^[1-9][0-9]{0,3}$") && Integer.parseInt(input) <= currentYear) {
                 isValidInput = true;
             } else {
                 System.out.println("Invalid Input! Please Enter a Valid Year.");

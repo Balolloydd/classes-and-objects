@@ -20,24 +20,25 @@ public final class UserInterface {
     public static void displayBooksTable(ArrayList<Book> books) {
         int[] longestLengths = getLengthLineElements(books);
 
-        System.out.println("=".repeat(longestLengths[0] + longestLengths[1] + longestLengths[2] + 9));
+        System.out.println("-".repeat(longestLengths[0] + longestLengths[1] + longestLengths[2] + 16));
 
-        System.out.printf("TITLE" + " ".repeat(longestLengths[0] - 2));
-        System.out.printf("AUTHOR" + " ".repeat(longestLengths[1] - 3));
-        System.out.printf("YEAR" + " ".repeat(longestLengths[2] - 1) + "\n");
+        System.out.printf("| TITLE" + " ".repeat(longestLengths[0] - 2));
+        System.out.printf("| AUTHOR" + " ".repeat(longestLengths[1] - 3));
+        System.out.printf("| YEAR" + " ".repeat(longestLengths[2] - 1) + "|\n");
+
+        System.out.println("-".repeat(longestLengths[0] + longestLengths[1] + longestLengths[2] + 16));
 
         for (Book book : books) {
             String title = book.getTitle();
             String author = book.getAuthor();
             int publicationYear = book.getPublicationYear();
 
-
-            System.out.printf(title + " ".repeat(longestLengths[0] - title.length() + 3));
-            System.out.printf(author + " ".repeat(longestLengths[1] - author.length() + 3));
-            System.out.printf(publicationYear + " ".repeat(longestLengths[2] - String.valueOf(publicationYear).length() + 3) + "\n");
+            System.out.printf("| " + title + " ".repeat(longestLengths[0] - title.length() + 3));
+            System.out.printf("| " + author + " ".repeat(longestLengths[1] - author.length() + 3));
+            System.out.printf("| " + publicationYear + " ".repeat(longestLengths[2] - String.valueOf(publicationYear).length() + 3) + "|\n");
         }
 
-        System.out.println("=".repeat(longestLengths[0] + longestLengths[1] + longestLengths[2] + 9) + "\n");
+        System.out.println("-".repeat(longestLengths[0] + longestLengths[1] + longestLengths[2] + 16));
     }
 
     public static void displayBookDetails(Book book) {

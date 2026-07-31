@@ -32,11 +32,11 @@ public final class BookFunctions {
         
         for (Book book : books) {
             if (book.getTitle().equalsIgnoreCase(title)) {
-                System.out.println("\nBook Found!\n");
+                System.out.println("Book Found!");
                 UserInterface.displayBookDetails(book);
                 return;
             }
         }
-        System.out.println("\nBook not found!");
+        System.out.println("Book not found!");
     }
 }
