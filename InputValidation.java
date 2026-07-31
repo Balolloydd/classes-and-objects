@@ -68,7 +68,7 @@ public final class InputValidation {
             System.out.print(prompt);
             input = sc.nextLine();
             
-            if (input.matches("^[1-9][0-9]{0,3}$") && Integer.parseInt(input) <= currentYear) {
+            if (input.matches("^[1-9][0-9]{3}$") && Integer.parseInt(input) <= currentYear) {
                 isValidInput = true;
             } else {
                 System.out.println("Invalid Input! Please Enter a Valid Year.");
