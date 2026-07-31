@@ -2,6 +2,8 @@ import java.util.ArrayList;
 
 public class Main {
     public static void main(String[] args) {
+        UserInterface.printTitle("LIBRARY MANAGEMENT SYSTEM");
+
         boolean running = true;
         ArrayList<Book> books = new ArrayList<>();
 
@@ -11,7 +13,7 @@ public class Main {
 
             switch (choice) {
                 case 1:
-                    Book newBook = BookFunctions.addBook();
+                    Book newBook = BookFunctions.addBook(books);
                     books.add(newBook);
                     System.out.println("Book added successfully!");
                     break;

@@ -2,13 +2,29 @@ import java.util.ArrayList;
 
 public final class BookFunctions {
     
-    public static Book addBook() {
+    public static Book addBook(ArrayList<Book> books) {
         UserInterface.printTitle("ADD BOOK");
         
-        String title = InputValidation.inputTitle("Enter Book Title: ");
-        String author = InputValidation.inputAuthorName("Enter Author Name: ");
-        int publicationYear = InputValidation.inputPublicationYear("Enter Publication Year: ");
-        
+        boolean isValidBook;
+        String title, author;
+        int publicationYear;
+
+        do {
+            isValidBook = true;
+            
+            title = InputValidation.inputTitle("Enter Book Title: ");
+            author = InputValidation.inputAuthorName("Enter Author Name: ");
+            publicationYear = InputValidation.inputPublicationYear("Enter Publication Year: ");
+            
+            for (Book book : books) {
+                if (book.getTitle().equalsIgnoreCase(title) && book.getAuthor().equalsIgnoreCase(author)) {
+                    System.out.println("The book is already in the library! Input another book.");
+                    isValidBook = false;
+                    break;
+                }
+            }
+        } while (!isValidBook);
+
         return new Book(title, author, publicationYear);
     }
 
