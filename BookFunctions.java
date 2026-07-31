@@ -46,13 +46,18 @@ public final class BookFunctions {
         UserInterface.printTitle("BOOK SEARCH");
         String title = InputValidation.inputTitle("Enter Book Title to Search: ");
         
+        boolean found = false;
+
         for (Book book : books) {
             if (book.getTitle().equalsIgnoreCase(title)) {
-                System.out.println("Book Found!");
+                System.out.println("\nBook Found!");
                 UserInterface.displayBookDetails(book);
-                return;
+                found = true;
             }
         }
-        System.out.println("Book not found!");
+        
+        if (!found) {
+            System.out.println("\nBook not found!");
+        }
     }
 }
